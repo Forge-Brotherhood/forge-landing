@@ -1,8 +1,9 @@
 /* eslint-disable react/no-unescaped-entities */
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { DocPage, H3, List, Mail, Note, P, type DocSection } from "@/components/site/Doc";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = pageMetadata("Privacy Policy", "How Forge handles your account, Bible study, and Lumen information.", "/privacy");
 
 const SECTIONS: DocSection[] = [
   {
