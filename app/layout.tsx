@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Lora } from "next/font/google";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import Footer from "@/components/Footer";
 import { LumenDefs } from "@/components/site/Lumen";
+import { APP_STORE_ID } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -81,7 +82,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/"
   },
-  category: "community"
+  category: "reference",
+  // App Links: lets Facebook, Messenger and others open the iOS app from a shared link.
+  appLinks: {
+    ios: { url: "forge://", app_store_id: APP_STORE_ID, app_name: "Forge" },
+  },
 };
 
 export const viewport: Viewport = {
