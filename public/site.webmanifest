@@ -1,11 +1,11 @@
 {
-  "name": "Forge Brotherhood",
+  "name": "Forge",
   "short_name": "Forge",
-  "description": "Real Connection Through Prayer - Join a brotherhood forged through authentic relationships",
+  "description": "Understand the Bible. Grow closer to God. A Bible with Lumen in it, a guide who explains what you read.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0b0c",
-  "theme_color": "#f59e0b",
+  "background_color": "#0E0D0C",
+  "theme_color": "#0E0D0C",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -19,6 +19,10 @@
       "type": "image/png"
     }
   ],
-  "categories": ["lifestyle", "social"],
+  "categories": [
+    "books",
+    "education",
+    "lifestyle"
+  ],
   "lang": "en-US"
 }

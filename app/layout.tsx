@@ -84,13 +84,6 @@ export const metadata: Metadata = {
     ],
     apple: [
       { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }
-    ],
-    other: [
-      {
-        rel: "mask-icon",
-        url: "/safari-pinned-tab.svg",
-        color: "#f59e0b"
-      }
     ]
   },
   manifest: "/site.webmanifest",
@@ -106,7 +99,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f59e0b" },
+    { media: "(prefers-color-scheme: light)", color: "#0E0D0C" },
     { media: "(prefers-color-scheme: dark)", color: "#0E0D0C" }
   ],
 };
