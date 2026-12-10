@@ -45,25 +45,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://forge-app.io",
+    url: "/",
     siteName: "Forge",
     title: "Forge: Understand the Bible. Grow closer to God.",
     description: "Forge is a Bible with Lumen in it, a guide who explains what you read, knows what you are working on, and connects it to your church and your week.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Forge: Understand the Bible. Grow closer to God."
-      }
-    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "Forge: Understand the Bible. Grow closer to God.",
     description: "Forge is a Bible with Lumen in it, a guide who explains what you read, knows what you are working on, and connects it to your church and your week.",
-    images: ["/og-image.png"],
-    creator: "@forgebrotherhood"
   },
   robots: {
     index: true,
@@ -87,7 +77,7 @@ export const metadata: Metadata = {
     ]
   },
   manifest: "/site.webmanifest",
-  metadataBase: new URL("https://forge-app.io"),
+  metadataBase: new URL("https://www.forge-app.io"),
   alternates: {
     canonical: "/"
   },
@@ -114,8 +104,8 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Forge",
     description: "Forge is a Bible with Lumen in it, a guide who explains what you read, knows what you are working on, and connects it to your church and your week.",
-    url: "https://forge-app.io",
-    logo: "https://forge-app.io/logo.png",
+    url: "https://www.forge-app.io",
+    logo: "https://www.forge-app.io/android-chrome-512x512.png",
     sameAs: [
       "https://twitter.com/forgebrotherhood",
       "https://github.com/Forge-Brotherhood"

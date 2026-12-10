@@ -1,9 +1,10 @@
 /* eslint-disable react/no-unescaped-entities */
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { DocPage, H3, List, Mail, Note, P, type DocSection } from "@/components/site/Doc";
 
-export const metadata: Metadata = { title: "Terms of Service" };
+export const metadata: Metadata = pageMetadata("Terms of Service", "The agreement between you and Forge when you use the app, Lumen and Forge Plus.", "/terms");
 
 const SECTIONS: DocSection[] = [
   {

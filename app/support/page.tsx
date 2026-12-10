@@ -1,11 +1,12 @@
 /* eslint-disable react/no-unescaped-entities */
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Icon, type IconName } from "@/components/site/Icon";
 import { PageHero } from "@/components/site/Doc";
 
-export const metadata: Metadata = { title: "Support" };
+export const metadata: Metadata = pageMetadata("Support", "Answers to common questions about Forge, Lumen and Forge Plus, and how to reach us.", "/support");
 
 const faqs = [
   {
