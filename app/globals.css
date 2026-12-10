@@ -5,16 +5,16 @@
 /* Global dark theme */
 @layer base {
   html {
-    @apply bg-[#0b0b0c] text-white;
+    @apply bg-ground text-white;
   }
   
   body {
-    @apply bg-[#0b0b0c] text-white min-h-screen;
+    @apply bg-ground text-white min-h-screen;
   }
   
   /* Ensure no white background on overscroll */
   html, body {
-    background-color: #0b0b0c !important;
+    background-color: #0E0D0C !important;
   }
 }
 
@@ -151,4 +151,42 @@
 
 .animate-fade-in-delay {
   animation: fade-in-delay 1.5s ease-out forwards;
+}
+
+/* Forge site: motion. Tokens follow the app (rise, fill, edge, trace); all off for reduced motion. */
+@keyframes site-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes site-fill { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes site-edge { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 1.5px currentColor, 0 0 32px -6px currentColor; } }
+@keyframes site-prog { from { width: 0; } to { width: 100%; } }
+@keyframes site-pop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes site-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes site-riseup { from { transform: translateY(220px); } to { transform: none; } }
+@keyframes site-peekup { from { transform: translateY(128px); } to { transform: none; } }
+@keyframes site-lift { from { opacity: 0.4; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes site-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.an { animation: site-rise 0.5s cubic-bezier(.2,.8,.2,1) both; }
+.fi { animation: site-fill 0.5s ease both; }
+.cardin { animation: site-rise 0.5s cubic-bezier(.2,.8,.2,1) 1.9s both, site-edge 1.2s ease-in-out 2.2s 2; }
+.cardin-late { animation: site-rise 0.5s cubic-bezier(.2,.8,.2,1) 1.2s both, site-edge 1.2s ease-in-out 1.5s 2; }
+.prog { animation: site-prog 10s linear both; }
+.pop { animation: site-pop 0.45s cubic-bezier(.3,1.5,.5,1) both; }
+.mpop { transform-box: fill-box; transform-origin: center; animation: site-pop 0.45s cubic-bezier(.3,1.5,.5,1) both; }
+.breathe { animation: site-breathe 4.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.rise { animation: site-riseup 1.2s cubic-bezier(.2,.9,.25,1.08) 0.45s both; }
+.peekup { animation: site-peekup 1s cubic-bezier(.2,.9,.25,1.12) 0.9s both; }
+.trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: site-trace 3.4s linear 3s both; }
+.trace2 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: site-trace 2.2s linear 6.6s both; }
+@layer utilities {
+  .page-fade { -webkit-mask-image: linear-gradient(#000 93%, transparent 100%); mask-image: linear-gradient(#000 93%, transparent 100%); }
+}
+
+@supports (animation-timeline: view()) {
+  .rv { animation: site-lift linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .peekup { animation: site-peekup linear both; animation-timeline: view(); animation-range: entry 60% cover 42%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an, .fi, .cardin, .cardin-late, .prog, .pop, .mpop, .breathe, .rise, .peekup, .rv, .trace, .trace2 { animation: none !important; }
+  .trace, .trace2 { stroke-dashoffset: 0; }
 }

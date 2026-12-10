@@ -1,48 +1,38 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { Lumen } from "@/components/site/Lumen";
+import { APP_STORE_URL } from "@/lib/site";
 
-export function Header() {
-  const [mounted, setMounted] = useState(false);
-  const [isDark, setIsDark] = useState(true);
+const LINKS = [
+  ["/#reader", "The Bible"],
+  ["/#finds", "Lumen"],
+  ["/#cards", "Study"],
+  ["/#day", "Your week"],
+  ["/#plus", "Forge Plus"],
+  ["/#privacy", "Privacy"],
+] as const;
 
-  useEffect(() => {
-    setMounted(true);
-    // Check if user prefers light mode
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
-    setIsDark(!mediaQuery.matches);
-    
-    // Listen for changes
-    const handleChange = (e: MediaQueryListEvent) => setIsDark(!e.matches);
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
-
-  const logoSrc = isDark ? "/forge-logo-dark.svg" : "/forge-logo-light.svg";
-
+// On a phone the pill stays pinned to the top while you scroll. With `overlay` it takes no
+// space, so it sits over the home page's gold header.
+export function Header({ overlay = false }: { overlay?: boolean }) {
   return (
-    <header className="relative z-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 sm:py-6 md:py-8 flex items-center justify-between">
-        <Link href="/" className="flex items-center">
-          {mounted ? (
-            <Image 
-              src={logoSrc}
-              alt="Forge"
-              width={80}
-              height={32}
-              className="h-6 sm:h-7 w-auto"
-              priority
-            />
-          ) : (
-            <div className="h-6 sm:h-7 w-20 animate-pulse bg-zinc-800 rounded" />
-          )}
+    <div className={`relative z-50 flex items-start justify-center px-3 max-sm:sticky max-sm:top-0 sm:px-4 ${overlay ? "h-0" : "pb-6"}`}>
+      <nav
+        aria-label="Site"
+        className="mt-3 flex w-full items-center justify-between gap-1 rounded-[32px] border border-hairline bg-ink py-2 pl-4 pr-2 shadow-[0_12px_30px_-12px_rgba(23,19,15,0.5)] sm:mt-5 sm:w-auto sm:flex-wrap sm:justify-center sm:border-ink sm:pl-5"
+      >
+        <Link href="/" className="flex min-h-11 items-center gap-2.5 pr-4 text-lg font-semibold tracking-[-0.01em] text-label">
+          <Lumen size={24} glow={false} />
+          Forge
         </Link>
-        <div className="bg-gradient-to-r from-amber-500/20 to-red-500/20 border border-amber-500/30 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 backdrop-blur-sm">
-          <span className="text-amber-400 text-xs sm:text-sm font-semibold">BETA</span>
-        </div>
-      </div>
-    </header>
+        {LINKS.map(([href, label]) => (
+          <a key={href} href={href} className="hidden min-h-11 items-center px-3 text-[15px] text-secondary transition-colors hover:text-label sm:inline-flex">
+            {label}
+          </a>
+        ))}
+        <a href={APP_STORE_URL} className="inline-flex h-11 items-center rounded-full bg-label px-5 text-[15px] font-semibold text-ink sm:ml-2">
+          Get the app
+        </a>
+      </nav>
+    </div>
   );
 }

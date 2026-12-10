@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Lora } from "next/font/google";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import Footer from "@/components/Footer";
+import { LumenDefs } from "@/components/site/Lumen";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,22 +15,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const lora = Lora({
+  variable: "--font-lora",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Forge Brotherhood - Real Connection Through Prayer",
+    default: "Forge: Understand the Bible. Grow closer to God.",
     template: "%s | Forge"
   },
-  description: "Join a brotherhood forged through prayer. Transform isolation into belonging. Build deep, authentic friendships with men who will stand with you through life's battles.",
+  description: "Forge is a Bible with Lumen in it, a guide who explains what you read, knows what you are working on, and connects it to your church and your week.",
   keywords: [
-    "men's community",
-    "brotherhood",
-    "prayer network",
-    "male friendship",
-    "men's mental health",
-    "faith community",
-    "accountability groups",
+    "Bible app",
+    "Bible study",
+    "read the Bible",
+    "Bible reading plan",
+    "Christian app",
+    "faith",
+    "church",
     "spiritual growth",
-    "men's support groups"
+    "prayer"
   ],
   authors: [{ name: "Forge" }],
   creator: "Forge",
@@ -38,22 +46,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://forge-app.io",
-    siteName: "Forge Brotherhood",
-    title: "Forge Brotherhood - Real Connection Through Prayer",
-    description: "Join a brotherhood forged through prayer. Transform isolation into belonging. Build deep, authentic friendships with men who will stand with you through life's battles.",
+    siteName: "Forge",
+    title: "Forge: Understand the Bible. Grow closer to God.",
+    description: "Forge is a Bible with Lumen in it, a guide who explains what you read, knows what you are working on, and connects it to your church and your week.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Forge Brotherhood - Where men forge real connection through prayer"
+        alt: "Forge: Understand the Bible. Grow closer to God."
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Forge Brotherhood - Real Connection Through Prayer",
-    description: "Join a brotherhood forged through prayer. Transform isolation into belonging.",
+    title: "Forge: Understand the Bible. Grow closer to God.",
+    description: "Forge is a Bible with Lumen in it, a guide who explains what you read, knows what you are working on, and connects it to your church and your week.",
     images: ["/og-image.png"],
     creator: "@forgebrotherhood"
   },
@@ -99,7 +107,7 @@ export const viewport: Viewport = {
   maximumScale: 5,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f59e0b" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" }
+    { media: "(prefers-color-scheme: dark)", color: "#0E0D0C" }
   ],
 };
 
@@ -112,7 +120,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Forge",
-    description: "A brotherhood engine that transforms male loneliness into deep, authentic connection through the power of prayer.",
+    description: "Forge is a Bible with Lumen in it, a guide who explains what you read, knows what you are working on, and connects it to your church and your week.",
     url: "https://forge-app.io",
     logo: "https://forge-app.io/logo.png",
     sameAs: [
@@ -120,11 +128,11 @@ export default function RootLayout({
       "https://github.com/Forge-Brotherhood"
     ],
     foundingDate: "2025",
-    slogan: "Real Connection Through Prayer"
+    slogan: "Understand the Bible. Grow closer to God."
   };
 
   return (
-    <html lang="en" className="bg-[#0b0b0c]">
+    <html lang="en" className="bg-ground">
       <head>
         <script
           type="application/ld+json"
@@ -132,9 +140,10 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0b0b0c] text-white min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} ${lora.variable} font-sans antialiased bg-ground text-white min-h-screen`}
       >
         <GoogleAnalytics />
+        <LumenDefs />
         <div className="flex flex-col min-h-screen">
           <main className="flex-1">
             {children}
