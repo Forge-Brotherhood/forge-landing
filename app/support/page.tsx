@@ -1,224 +1,118 @@
-"use client";
 /* eslint-disable react/no-unescaped-entities */
-
-import React, { useState } from "react";
-import { Mail, MessageCircle, Shield, Clock, ChevronRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Header } from "@/components/Header";
+import { Icon, type IconName } from "@/components/site/Icon";
+import { PageHero } from "@/components/site/Doc";
+
+export const metadata: Metadata = { title: "Support" };
+
+const faqs = [
+  {
+    question: "What is Forge?",
+    answer: "Forge brings Bible reading, notes, highlights, and personal faith goals together with Lumen, an AI guide for exploring Scripture. It is designed for iPhone and iPad."
+  },
+  {
+    question: "How do I sign in?",
+    answer: "Use Sign in with Apple, Google, an email verification code, or a passkey you have registered. Email sign-in sends a one-time code; it does not require a password. Check your spam folder and confirm the email address if the code does not arrive."
+  },
+  {
+    question: "What is Forge Plus?",
+    answer: "Forge offers free features and optional monthly or annual Forge Plus subscriptions. The app shows current prices, included features, and any trial terms before purchase. Subscriptions renew automatically unless canceled through your Apple Account settings."
+  },
+  {
+    question: "How do I restore or cancel a subscription?",
+    answer: "Use Restore Purchases in the app while signed in to the Apple Account used for purchase. To manage or cancel a subscription, open iOS Settings, select your name, then Subscriptions. Deleting Forge or your Forge account does not cancel an Apple subscription."
+  },
+  {
+    question: "How do I delete my account?",
+    answer: "Open your profile, choose Account, then Delete account and follow the confirmation steps. Account deletion is permanent. Contact support@forge-app.io if you cannot access your account."
+  },
+  {
+    question: "How does Lumen use my information?",
+    answer: "Lumen sends your question and relevant context to Forge and OpenAI to produce a response. Saved private content is encrypted, and background work uses a temporary grant to shared content. You can manage Lumen memories in the app. Read our Privacy Policy for details and provider data practices."
+  },
+  {
+    question: "Do I need to share my location?",
+    answer: "No. Location is optional for finding nearby churches. You can search by church name or place without device location access. Change Forge's location permission in iOS Settings."
+  },
+  {
+    question: "Can I rely on every Lumen answer?",
+    answer: "Lumen is an AI guide and can make mistakes. Check the Bible passage and relevant sources, and discuss important spiritual questions with your church or pastor."
+  }
+];
+
+const CONTACTS: { icon: IconName; title: string; text: string; href: string; link: string }[] = [
+  { icon: "mail", title: "Email Us", text: "For general inquiries and support", href: "mailto:support@forge-app.io", link: "support@forge-app.io" },
+  { icon: "lock", title: "Privacy and Your Data", text: "Read how Forge handles your information", href: "/privacy", link: "Privacy Policy" },
+  { icon: "church", title: "Partnership", text: "For churches and organizations", href: "mailto:partners@forge-app.io", link: "partners@forge-app.io" },
+];
+
+const WRAP = "mx-auto max-w-[1200px] px-5 sm:px-8";
 
 export default function SupportPage() {
-  const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
-
-  const faqs = [
-    {
-      question: "What is Forge?",
-      answer: "Forge is a brotherhood engine built on prayer. We're creating a digital space where Christian men can connect authentically, pray for one another, and build lasting friendships rooted in Christ."
-    },
-    {
-      question: "When will Forge launch?",
-      answer: "We're currently in development. Early access members will be the first to gain access to the app."
-    },
-    {
-      question: "How much will Forge cost?",
-      answer: "We're still finalizing our pricing model, but our goal is to make Forge accessible to all men who want to grow in faith and brotherhood. Beta members may receive special pricing."
-    },
-    {
-      question: "Is Forge only for Christians?",
-      answer: "Forge is built on a foundation of Christian faith and prayer. While we welcome all men who are seeking connection and purpose, our community is centered around following Jesus Christ."
-    },
-    {
-      question: "How are prayer groups formed?",
-      answer: "Groups form organically as men engage with prayer requests and build connections. We'll also provide tools to help match men into small circles of 4-6 brothers for deeper accountability and growth."
-    },
-    {
-      question: "Is my data and prayer information private?",
-      answer: "Absolutely. We take privacy seriously. Your prayer requests and personal information are protected. You control what you share and with whom. We'll never sell your data."
-    },
-    {
-      question: "Can I use Forge with my existing men's group?",
-      answer: "Yes! Forge is designed to strengthen existing relationships as well as build new ones. You can invite your current group to join and use our tools to deepen your brotherhood."
-    },
-    {
-      question: "What makes Forge different from other Christian apps?",
-      answer: "Forge isn't another content platform or prayer list manager. We're building a brotherhood engine—focused on real relationships, not passive consumption. Every feature is designed to forge genuine connections between men."
-    }
-  ];
-
-  const toggleFaq = (index: number) => {
-    setExpandedFaq(expandedFaq === index ? null : index);
-  };
-
   return (
-    <div className="min-h-screen bg-[#0b0b0c] text-white relative overflow-hidden">
-      {/* Background */}
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(12,12,14,1),rgba(5,5,6,1))]" />
-        <div className="absolute -top-40 left-1/2 h-[900px] w-[900px] -translate-x-1/2 rounded-full blur-3xl opacity-20 bg-[conic-gradient(from_180deg_at_50%_50%,rgba(251,191,36,0.15),rgba(249,115,22,0.15),rgba(220,38,38,0.1),transparent_75%)]" />
-      </div>
-
-      {/* Nav */}
+    <div className="overflow-x-clip bg-ground text-body">
       <Header />
+      <PageHero label="SUPPORT" title="How Can We Help?" intro="Get answers to your questions and connect with our team" />
 
-      {/* Hero Section */}
-      <section className="relative z-10 pt-12 sm:pt-16 md:pt-20 pb-8 sm:pb-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 tracking-tight">
-            How Can We Help?
-          </h1>
-          <p className="text-lg sm:text-xl text-zinc-300 max-w-2xl mx-auto">
-            Get answers to your questions and connect with our team
-          </p>
+      <section className={`${WRAP} pb-16 sm:pb-24`}>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {CONTACTS.map((c) => (
+            <div key={c.title} className="flex flex-col rounded-[28px] border border-hairline bg-surface p-6 sm:p-7">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-raised"><Icon name={c.icon} size={20} color="#F6F1EA" /></span>
+              <h3 className="mt-6 text-xl font-semibold leading-[26px] tracking-[-0.01em] text-label">{c.title}</h3>
+              <p className="mt-2 flex-1 text-base leading-6 text-secondary">{c.text}</p>
+              <a href={c.href} className="mt-5 inline-flex min-h-11 items-center gap-1.5 self-start text-base font-medium text-cyan transition-colors hover:text-[#8FE7FF]">
+                {c.link}<Icon name="chev" size={15} color="currentColor" />
+              </a>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Main Content */}
-      <main className="relative z-10 pb-20 sm:pb-32">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          
-          {/* Contact Options */}
-          <section className="mb-16 sm:mb-20">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-zinc-900/50 border-zinc-800 backdrop-blur-sm hover:border-amber-500/50 transition-all duration-300">
-                <CardContent className="p-6 text-center">
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500/10 to-amber-600/10 border border-zinc-700/60 flex items-center justify-center mx-auto mb-4">
-                    <Mail className="h-6 w-6 text-amber-400" />
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2 text-white">Email Us</h3>
-                  <p className="text-zinc-300 text-sm mb-4">
-                    For general inquiries and support
-                  </p>
-                  <a 
-                    href="mailto:support@forge-app.io" 
-                    className="text-amber-400 hover:text-amber-300 font-medium text-sm transition-colors"
-                  >
-                    support@forge-app.io
-                  </a>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-zinc-900/50 border-zinc-800 backdrop-blur-sm hover:border-amber-500/50 transition-all duration-300">
-                <CardContent className="p-6 text-center">
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500/10 to-amber-600/10 border border-zinc-700/60 flex items-center justify-center mx-auto mb-4">
-                    <MessageCircle className="h-6 w-6 text-amber-400" />
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2 text-white">Join the Conversation</h3>
-                  <p className="text-zinc-300 text-sm mb-4">
-                    Connect with other early members
-                  </p>
-                  <span className="text-zinc-500 text-sm">
-                    Coming Soon
+      <section className={`${WRAP} pb-16 sm:pb-24`}>
+        <div className="mx-auto max-w-[760px]">
+          <h2 className="text-[clamp(30px,3.6vw,44px)] font-medium leading-[1.1] tracking-[-0.03em] text-label">Frequently Asked Questions</h2>
+          <div className="mt-8 rounded-[28px] border border-hairline bg-surface px-5 sm:px-7">
+            {faqs.map((faq, index) => (
+              <details key={index} className="group border-b border-hairline last:border-b-0">
+                <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-semibold leading-6 text-label [&::-webkit-details-marker]:hidden">
+                  {faq.question}
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-raised transition-transform duration-300 group-open:rotate-45">
+                    <Icon name="plus" size={16} color="#C4BBB0" />
                   </span>
-                </CardContent>
-              </Card>
+                </summary>
+                <p className="pb-5 pr-12 text-base leading-[26px] text-secondary">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
 
-              <Card className="bg-zinc-900/50 border-zinc-800 backdrop-blur-sm hover:border-amber-500/50 transition-all duration-300">
-                <CardContent className="p-6 text-center">
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500/10 to-amber-600/10 border border-zinc-700/60 flex items-center justify-center mx-auto mb-4">
-                    <Shield className="h-6 w-6 text-amber-400" />
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2 text-white">Partnership</h3>
-                  <p className="text-zinc-300 text-sm mb-4">
-                    For churches and organizations
-                  </p>
-                  <a 
-                    href="mailto:partners@forge-app.io" 
-                    className="text-amber-400 hover:text-amber-300 font-medium text-sm transition-colors"
-                  >
-                    partners@forge-app.io
-                  </a>
-                </CardContent>
-              </Card>
+          <div className="mt-6 flex items-start gap-4 rounded-[28px] border border-hairline bg-surface p-6 sm:p-7">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-raised"><Icon name="clock" size={20} color="#F6F1EA" /></span>
+            <div>
+              <h3 className="text-lg font-semibold leading-6 text-label">Response Times</h3>
+              <p className="mt-2 text-base leading-[26px] text-secondary">
+                We read support requests and aim to respond within 24-48 hours. Include your app version, device model, and a description of the issue. Do not send sign-in codes, passwords, or recovery keys.
+              </p>
             </div>
-          </section>
-
-          {/* FAQs */}
-          <section className="mb-16 sm:mb-20">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-8 text-center">
-              Frequently Asked Questions
-            </h2>
-            <div className="max-w-3xl mx-auto space-y-4">
-              {faqs.map((faq, index) => (
-                <Card 
-                  key={index}
-                  className="bg-zinc-900/50 border-zinc-800 backdrop-blur-sm overflow-hidden cursor-pointer hover:border-amber-500/50 transition-all duration-300"
-                  onClick={() => toggleFaq(index)}
-                >
-                  <CardContent className="p-4 sm:p-6">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-semibold text-base sm:text-lg pr-4 text-white">
-                        {faq.question}
-                      </h3>
-                      <ChevronRight 
-                        className={`h-5 w-5 text-zinc-400 transition-transform flex-shrink-0 ${
-                          expandedFaq === index ? 'rotate-90' : ''
-                        }`}
-                      />
-                    </div>
-                    {expandedFaq === index && (
-                      <p className="mt-4 text-zinc-300 text-sm sm:text-base leading-relaxed">
-                        {faq.answer}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
-
-          {/* Response Time Notice */}
-          <section className="mb-16 sm:mb-20">
-            <Card className="bg-zinc-900/50 border-zinc-800 backdrop-blur-sm">
-              <CardContent className="p-6 sm:p-8">
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/10 to-amber-600/10 border border-zinc-700/60 flex items-center justify-center">
-                      <Clock className="h-5 w-5 text-amber-400" />
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-2 text-white">Response Times</h3>
-                    <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
-                      We're a small team building something big. We read every message and typically respond within 24-48 hours. 
-                      Your patience means everything as we work to serve this growing brotherhood.
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </section>
-
-          {/* CTA Section */}
-          <section className="text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-white">
-              Still Have Questions?
-            </h2>
-            <p className="text-zinc-300 mb-8 max-w-2xl mx-auto">
-              We're here to help. Reach out anytime and we'll get back to you as soon as we can.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="mailto:support@forge-app.io">
-                <Button 
-                  size="lg" 
-                  className="bg-amber-500 hover:bg-amber-600 text-black font-bold px-8 py-6 text-base rounded-lg transition-all transform hover:scale-105 shadow-xl hover:shadow-2xl"
-                >
-                  Contact Support
-                </Button>
-              </a>
-              <Link href="/manifesto">
-                <Button 
-                  variant="outline"
-                  size="lg" 
-                  className="border-2 border-zinc-700 hover:border-amber-500/70 bg-zinc-900/60 hover:bg-amber-500/10 text-zinc-300 hover:text-amber-400 font-bold px-8 py-6 text-base rounded-lg transition-all"
-                >
-                  Read Our Manifesto
-                </Button>
-              </Link>
-            </div>
-          </section>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="relative overflow-hidden border-t border-hairline px-5 pb-[100px] pt-[88px] text-center sm:px-8 sm:pb-[120px] sm:pt-[104px]">
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-10 left-1/2 h-[360px] w-[900px] -ml-[450px] rounded-full bg-[radial-gradient(closest-side,rgba(255,154,52,0.16),rgba(255,154,52,0))]" />
+        <div className="relative">
+          <h2 className="text-[clamp(32px,4.4vw,56px)] font-medium leading-[1.05] tracking-[-0.035em] text-label">Still Have Questions?</h2>
+          <p className="mx-auto mt-4 max-w-[560px] text-lg leading-7 text-secondary">
+            We're here to help. Reach out anytime and we'll get back to you as soon as we can.
+          </p>
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="mailto:support@forge-app.io" className="inline-flex h-14 items-center rounded-full bg-label px-7 text-[17px] font-semibold text-ink">Contact Support</a>
+            <Link href="/privacy" className="inline-flex h-14 items-center rounded-full border border-hairline bg-surface px-7 text-[17px] font-medium text-label transition-colors hover:border-muted">Privacy Policy</Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
